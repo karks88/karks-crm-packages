@@ -107,11 +107,28 @@ class KCRM_Pkg_Renewals_Report {
 		return sprintf( _n( 'in %d day', 'in %d days', $days_left, 'karks-crm-packages' ), $days_left );
 	}
 
+	/**
+	 * An amount with the company's currency symbol, matching karks-crm's own
+	 * Reports screens (KCRM_Company::format_money(), karks-crm 1.0.0+). Plain
+	 * number on an older karks-crm without it. Screen only -- the CSV export
+	 * stays plain numbers, same as karks-crm's.
+	 *
+	 * @param float       $amount
+	 * @param object|null $company
+	 */
+	private function money( $amount, $company ) {
+		if ( method_exists( 'KCRM_Company', 'format_money' ) ) {
+			return KCRM_Company::format_money( $amount, $company );
+		}
+		return number_format_i18n( (float) $amount, 2 );
+	}
+
 	/** Report body, called by karks-crm's Reports screen for ?view=renewals. */
 	public function render( $company_id ) {
 		$filter   = $this->requested_window_filter();
 		$rows     = $this->rows( $company_id, $filter );
 		$statuses = KCRM_Pkg_Package::statuses();
+		$company  = KCRM_Company::find( $company_id );
 
 		$overdue = 0;
 		$value   = 0.0;
@@ -145,7 +162,7 @@ class KCRM_Pkg_Renewals_Report {
 				<span class="kcrm-card-label"><?php esc_html_e( 'Overdue', 'karks-crm-packages' ); ?></span>
 			</div>
 			<div class="kcrm-card">
-				<span class="kcrm-card-number"><?php echo esc_html( number_format_i18n( $value, 2 ) ); ?></span>
+				<span class="kcrm-card-number"><?php echo esc_html( $this->money( $value, $company ) ); ?></span>
 				<span class="kcrm-card-label"><?php esc_html_e( 'Value at Last Price', 'karks-crm-packages' ); ?></span>
 			</div>
 		</div>
@@ -191,7 +208,7 @@ class KCRM_Pkg_Renewals_Report {
 								<br><small><?php echo esc_html( $this->days_label( $row['days_left'] ) ); ?></small>
 							<?php endif; ?>
 						</td>
-						<td><?php echo esc_html( number_format_i18n( (float) $package->price_paid, 2 ) ); ?></td>
+						<td><?php echo esc_html( $this->money( $package->price_paid, $company ) ); ?></td>
 						<td><?php echo esc_html( $statuses[ $package->status ] ?? $package->status ); ?></td>
 					</tr>
 				<?php endforeach; ?>

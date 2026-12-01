@@ -4,7 +4,7 @@ Tags: crm, maintenance, hours, hosting, renewals
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -78,6 +78,9 @@ It's kept. Deleting the plugin doesn't remove its tables, so reinstalling brings
 6. The Upcoming Renewals report lists terms ending soon.
 
 == Changelog ==
+
+= 1.2.2 =
+* The Upcoming Renewals report now shows the "Value at Last Price" total and each package's Price with the company's currency symbol (e.g. "$400.00"), matching Karks CRM 1.0.0's own reports. With an older Karks CRM, amounts still show as plain numbers. The CSV export is unchanged.
 
 = 1.2.1 =
 * Prepared for WordPress.org: the plugin's scripts and styles now load as separate files, only on its own screens, rather than being printed inline. No change in behavior.
