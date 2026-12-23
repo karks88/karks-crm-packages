@@ -3,7 +3,7 @@
  * Plugin Name: Karks CRM Packages
  * Plugin URI: https://karks-crm.com
  * Description: Track maintenance-package hour allotments and term-based (e.g. yearly hosting) packages for Karks CRM customers, with a client-shareable PDF usage report.
- * Version: 1.2.2
+ * Version: 1.3.0
  * Author: Eric Karkovack
  * Author URI: https://karks.com
  * Text Domain: karks-crm-packages
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KCRMPKG_VERSION', '1.2.2' );
+define( 'KCRMPKG_VERSION', '1.3.0' );
 define( 'KCRMPKG_DB_VERSION', '1.2.0' );
 define( 'KCRMPKG_PLUGIN_FILE', __FILE__ );
 define( 'KCRMPKG_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
@@ -69,6 +69,7 @@ function kcrmpkg_run() {
 	require_once KCRMPKG_PLUGIN_DIR . 'includes/integration/class-kcrmpkg-customer-section.php';
 	require_once KCRMPKG_PLUGIN_DIR . 'includes/integration/class-kcrmpkg-backup-bridge.php';
 	require_once KCRMPKG_PLUGIN_DIR . 'includes/integration/class-kcrmpkg-invoice-bridge.php';
+	require_once KCRMPKG_PLUGIN_DIR . 'includes/integration/class-kcrmpkg-email-attachments.php';
 	require_once KCRMPKG_PLUGIN_DIR . 'includes/pdf/class-kcrmpkg-pdf.php';
 	require_once KCRMPKG_PLUGIN_DIR . 'includes/reports/class-kcrmpkg-report.php';
 	require_once KCRMPKG_PLUGIN_DIR . 'includes/reports/class-kcrmpkg-renewals-report.php';
@@ -105,6 +106,10 @@ function kcrmpkg_run() {
 	// No-ops on karks-crm versions that predate these hooks.
 	add_filter( 'kcrm_company_export_data', array( 'KCRM_Pkg_Backup_Bridge', 'export_packages' ), 10, 2 );
 	add_action( 'kcrm_company_import_data', array( 'KCRM_Pkg_Backup_Bridge', 'import_packages' ), 10, 5 );
+
+	// Offers package usage reports as attachments in the Email Invoice modal.
+	// A no-op on karks-crm versions that predate the kcrm_invoice_email_attachments filter.
+	add_filter( 'kcrm_invoice_email_attachments', array( 'KCRM_Pkg_Email_Attachments', 'register' ), 10, 3 );
 
 	$front_usage = new KCRM_Pkg_Front_Usage();
 	add_action( 'template_redirect', array( $front_usage, 'handle_actions' ) );

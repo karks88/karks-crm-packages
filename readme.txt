@@ -2,9 +2,9 @@
 Contributors: karks88
 Tags: crm, maintenance, hours, hosting, renewals
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.3.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -78,6 +78,10 @@ It's kept. Deleting the plugin doesn't remove its tables, so reinstalling brings
 6. The Upcoming Renewals report lists terms ending soon.
 
 == Changelog ==
+
+= 1.3.0 =
+* Tested with WordPress 7.2.
+* With Karks CRM 1.2.0 or later, the Email Invoice form offers a usage report (or term summary) for each of the customer's packages as an optional attachment. Active packages are listed, plus exhausted or expired ones for 90 days after they ended. Packages of the customer's Jobs, or of a Job's parent customer, are included and labeled with that customer's name.
 
 = 1.2.2 =
 * The Upcoming Renewals report now shows the "Value at Last Price" total and each package's Price with the company's currency symbol (e.g. "$400.00"), matching Karks CRM 1.0.0's own reports. With an older Karks CRM, amounts still show as plain numbers. The CSV export is unchanged.

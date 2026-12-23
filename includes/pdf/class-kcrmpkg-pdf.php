@@ -15,12 +15,31 @@ class KCRM_Pkg_PDF {
 	public static function stream_package_report( $package ) {
 		self::require_dompdf_or_die();
 
-		$service  = $package->service_id ? KCRM_Service::find( $package->service_id ) : null;
-		$dompdf   = self::render( $package, $service );
+		$service = $package->service_id ? KCRM_Service::find( $package->service_id ) : null;
+		self::render( $package, $service )->stream( self::package_report_filename( $package, $service ), array( 'Attachment' => true ) );
+		exit;
+	}
+
+	/**
+	 * Same rendering as stream_package_report(), but returns the raw PDF
+	 * bytes -- for attaching to karks-crm's invoice email
+	 * (KCRM_Pkg_Email_Attachments) rather than downloading.
+	 */
+	public static function package_report_bytes( $package ) {
+		self::require_dompdf_or_die();
+
+		$service = $package->service_id ? KCRM_Service::find( $package->service_id ) : null;
+		return self::render( $package, $service )->output();
+	}
+
+	/** "<Service>-usage-report.pdf", or "-term-summary.pdf" for a term package. */
+	public static function package_report_filename( $package, $service = null ) {
+		if ( null === $service && $package->service_id ) {
+			$service = KCRM_Service::find( $package->service_id );
+		}
 		$filename = sanitize_file_name( $service ? $service->name : 'package-' . $package->id );
 		$suffix   = KCRM_Pkg_Package::is_term( $package ) ? '-term-summary.pdf' : '-usage-report.pdf';
-		$dompdf->stream( $filename . $suffix, array( 'Attachment' => true ) );
-		exit;
+		return $filename . $suffix;
 	}
 
 	private static function require_dompdf_or_die() {

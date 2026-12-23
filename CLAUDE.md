@@ -39,6 +39,7 @@ This plugin is intentionally kept shallow-coupled to karks-crm — its own DB ta
 - `kcrm_customer_edit_after_sections` — wp-admin only now (see below); the customer screen there has no tabs.
 - `kcrm_customer_profile_tabs` — contributes the front-end "Packages" tab.
 - `kcrm_reports_views` — contributes the "Package Usage" and "Upcoming Renewals" reports to the front-end Reports screen (see below).
+- `kcrm_invoice_email_attachments` (karks-crm 1.2.0+) — `KCRM_Pkg_Email_Attachments` (`includes/integration/`) offers each active or recently ended package's usage report/term summary as a checkbox in the Email Invoice modal, built with `KCRM_Pkg_PDF::package_report_bytes()`. It only reads the invoice row's `customer_id`/`company_id`, never `KCRM_Invoice` methods, and re-checks the package is still eligible inside `generate`.
 - `kcrm_company_export_data` / `kcrm_company_import_data` — include packages in karks-crm's company export/import and so in Karks CRM Backups (see "Export / backup" below).
 - `KCRM_Context`, `KCRM_Customer::find_many()`/`display_name()`, `KCRM_Front::nav_nonce_args()` — used by the report and the customer tab.
 - `KCRM_Customer::jobs_for()` and the customer row's `company_id`/`parent_customer_id` — the front-end package form's Client/Job choice and the scope check in `KCRM_Pkg_Front_Packages`.
